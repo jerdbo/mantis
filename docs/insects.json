@@ -1,0 +1,86 @@
+{
+  "insects": [
+    {
+      "id": "monarch-butterfly",
+      "name": "帝王蝶",
+      "nameScientific": "Danaus plexippus",
+      "category": "蝴蝶",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Monarch_Buterfly_on_Sanity_Rock.jpg/440px-Monarch_Buterfly_on_Sanity_Rock.jpg",
+      "description": "北美最著名的迁徙性蝴蝶，每年飞行4000公里往返墨西哥与加拿大。",
+      "habitat": "北美温带至亚热带",
+      "diet": "幼虫食马利筋，成虫吸食花蜜",
+      "wingspan": "8.9–10.2厘米",
+      "lifespan": "迁徙群体约8-9个月，非迁徙群体约2-6周",
+      "funFact": "帝王蝶的橙色是对捕食者的警告色——幼虫食马利筋积累的毒素使蝴蝶具有毒性。"
+    },
+    {
+      "id": "jewel-beetle",
+      "name": "彩虹吉丁虫",
+      "nameScientific": "Chrysochroa spp.",
+      "category": "甲虫",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Carabidae_-_Carabus_cerchrioies.jpg/440px-Carabidae_-_Carabus_cerchrioies.jpg",
+      "description": "鞘翅目昆虫，以金属光泽的彩虹色外壳著称，常见于亚欧大陆温带森林。",
+      "habitat": "亚欧大陆温带森林",
+      "diet": "幼虫食腐木，成虫吸食树液与水果",
+      "wingspan": "3.5—7厘米",
+      "lifespan": "幼虫期1-3年，成虫期数月",
+      "funFact": "吉丁虫的外壳颜色来自结构色（纳米结构干涉），而非色素，随观察角度变化而变化。"
+    },
+    {
+      "id": "hercules-beetle",
+      "name": "长戟大兜虫",
+      "nameScientific": "Dynastes hercules",
+      "category": "甲虫",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Catagonus_cercubiton.jpg/440px-Catagonus_cercubiton.jpg",
+      "description": "世界上最长的甲虫之一，原产于中南美洲热带雨林，雄虫体长可达18厘米。",
+      "habitat": "中南美洲热带雨林",
+      "diet": "幼虫食腐木，成虫吸食水果与树液",
+      "wingspan": "可达22厘米（含翅）",
+      "lifespan": "幼虫期约1-1.5年，成虫期3-6个月",
+      "funFact": "长戟大兜虫的「角」实际上是高度硬化的口器演化而来，用于雄性间的打斗争夺配偶。"
+    },
+    {
+      "id": "orchid-mantis",
+      "name": "兰花螳螂",
+      "nameScientific": "Hymenopus coronatus",
+      "category": "螳螂",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Hymenopus_coronatus_-_04.jpg/440px-Hymenopus_coronatus_-_04.jpg",
+      "description": "原产于东南亚热带雨林，形态与颜色模拟兰花花瓣，是昆虫拟态的极致案例。",
+      "habitat": "东南亚热带雨林",
+      "diet": "肉食性，捕食传粉昆虫（蝴蝶、蜜蜂、苍蝇）",
+      "bodyLength": "5—7厘米",
+      "lifespan": "成虫期约6-8个月",
+      "funFact": "兰花螳螂不仅颜色模拟花瓣，行走时还会左右摇摆，模拟花瓣在风中摇曳的姿态。"
+    },
+    {
+      "id": "bombardier-beetle",
+      "name": "炮击步甲",
+      "nameScientific": "Brachinus spp.",
+      "category": "甲虫",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Bombardier_Beetle_%28Galerita_virginea%29.jpg/440px-Bombardier_Beetle_%28Galerita_virginea%29.jpg",
+      "description": "以其独特的化学防御机制闻名，遇到威胁时从腹部喷出灼热的刺激性液体喷雾，温度可达100°C。",
+      "habitat": "全球温带至热带，以欧洲、亚洲、非洲为主",
+      "diet": "肉食性，捕食其他小型昆虫",
+      "wingspan": "约2-3厘米",
+      "lifespan": "成虫期数月到一年",
+      "funFact": "炮击步甲腹部有两个腺体分别存储过氧化氢和对苯二酚，混合后产生剧烈放热反应，喷出时伴有轻微爆炸声，可连续喷射20余次。"
+    }
+  ],
+  "categories": [
+    {
+      "id": "butterfly",
+      "name": "蝴蝶",
+      "count": 1
+    },
+    {
+      "id": "beetle",
+      "name": "甲虫",
+      "count": 3
+    },
+    {
+      "id": "mantis",
+      "name": "螳螂",
+      "count": 1
+    }
+  ]
+}
