@@ -11,6 +11,8 @@ import AmbientSoundManager from './Utils/AmbientSoundManager.class';
 import ToastManager from './UI/ToastManager.class';
 import MusicControlUI from './UI/MusicControlUI.class';
 import LightningButtonUI from './UI/LightningButtonUI.class';
+import PossessionManager from './Possession/PossessionManager.class';
+import PossessionHint from './UI/PossessionHint.class';
 import EnvironmentTimeManager from './World/Managers/EnvironmentManager/EnvironmentManager.class';
 import SeasonManager from './World/Managers/SeasonManager/SeasonManager.class';
 
@@ -64,6 +66,12 @@ export default class Game {
     this.world = new World();
 
     this.lightningButtonUI = new LightningButtonUI(this.world.lightning);
+
+    this.possessionHint = new PossessionHint();
+    this.possessionManager = new PossessionManager(
+      this.world.ladybug,
+      this.possessionHint
+    );
 
     if (this.withMusic) {
       this.musicManager.startRandomMusic();
@@ -344,6 +352,12 @@ export default class Game {
     }
     if (this.lightningButtonUI) {
       this.lightningButtonUI.destroy();
+    }
+    if (this.possessionManager) {
+      this.possessionManager.dispose();
+    }
+    if (this.possessionHint) {
+      this.possessionHint.dispose();
     }
 
     this.scene.traverse((child) => {
