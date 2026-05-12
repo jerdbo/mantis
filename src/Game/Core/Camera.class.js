@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import Game from '../Game.class';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import gsap from 'gsap';
 
 export default class Camera {
   constructor(fov = 25, near = 0.1, far = 200) {
@@ -59,6 +60,64 @@ export default class Camera {
     this.cameraInstance.position.copy(this.adjustedCameraPosition);
 
     this.controls.maxDistance = Math.max(this.baseMaxDistance, newDistance);
+  }
+
+  tweenTo({ position, lookAt, fov, duration, onComplete } = {}) {
+    if (this._tween) {
+      this._tween.kill();
+      this._tween = null;
+    }
+
+    const cam = this.cameraInstance;
+    const startTarget = this.controls.target.clone();
+    const endTarget = lookAt ? lookAt.clone() : startTarget.clone();
+    const intermediateTarget = new THREE.Vector3();
+    const lookProxy = { t: 0 };
+
+    this._tween = gsap.timeline({
+      onComplete: () => {
+        this._tween = null;
+        if (typeof onComplete === 'function') onComplete();
+      },
+    });
+
+    if (position) {
+      this._tween.to(cam.position, {
+        x: position.x,
+        y: position.y,
+        z: position.z,
+        duration,
+        ease: 'power2.inOut',
+      }, 0);
+    }
+
+    if (typeof fov === 'number') {
+      this._tween.to(cam, {
+        fov,
+        duration,
+        ease: 'power2.inOut',
+        onUpdate: () => cam.updateProjectionMatrix(),
+      }, 0);
+    }
+
+    if (lookAt) {
+      this._tween.to(lookProxy, {
+        t: 1,
+        duration,
+        ease: 'power2.inOut',
+        onUpdate: () => {
+          intermediateTarget.lerpVectors(startTarget, endTarget, lookProxy.t);
+          cam.lookAt(intermediateTarget);
+        },
+      }, 0);
+    }
+  }
+
+  cancelTween() {
+    if (this._tween) {
+      this._tween.kill();
+      this._tween = null;
+    }
   }
 
   resize() {
