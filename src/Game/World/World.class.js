@@ -104,7 +104,7 @@ export default class World {
     this.rain.dispose();
     this.snowFall.dispose();
     this.fog.dispose();
-    this.ladybug?.dispose?.();
+    this.ladybug.dispose();
     this.lightning.dispose();
     this.particleSystem.dispose();
   }
