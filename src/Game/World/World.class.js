@@ -17,6 +17,7 @@ import SnowFall from './Components/SnowFall/SnowFall.class';
 import { ParticleSystem } from './Systems/ParticleSystem.class';
 import Lightning from './Systems/Lightning.class';
 import Fog from './Components/Fog/Fog.class';
+import Ladybug from './Components/Ladybug/Ladybug.class';
 
 export default class World {
   constructor() {
@@ -56,6 +57,8 @@ export default class World {
     this.lightning = new Lightning(this.particleSystem, groundBounds);
 
     this.fog = new Fog(worldSize);
+
+    this.ladybug = new Ladybug();
 
     if (this.debugGUI) {
       this.setupDebugUI();
@@ -101,6 +104,7 @@ export default class World {
     this.rain.dispose();
     this.snowFall.dispose();
     this.fog.dispose();
+    this.ladybug?.dispose?.();
     this.lightning.dispose();
     this.particleSystem.dispose();
   }
