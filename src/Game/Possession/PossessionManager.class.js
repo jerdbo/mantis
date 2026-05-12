@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import Game from '../Game.class.js';
+import FirstPersonLook from './FirstPersonLook.class.js';
 
 export const PossessionState = {
   OBSERVER: 'observer',
@@ -23,7 +24,7 @@ export default class PossessionManager {
     this.raycaster = new THREE.Raycaster();
     this.pointer = new THREE.Vector2();
 
-    this.firstPersonLook = null;
+    this.firstPersonLook = new FirstPersonLook();
     this.disposed = false;
 
     this._onPointerMove = (e) => this.handlePointerMove(e);
@@ -89,10 +90,8 @@ export default class PossessionManager {
       duration: 1.2,
       onComplete: () => {
         if (this.disposed) return;
-        // Task 5 will attach FirstPersonLook here
-        // Task 6 will show exit banner here
         this.setState(PossessionState.POSSESSED);
-        console.log('[possession] entered POSSESSED state');
+        this.firstPersonLook.attach(this.camera.cameraInstance);
       },
     });
   }
@@ -101,6 +100,7 @@ export default class PossessionManager {
     this.disposed = true;
     this.canvas.removeEventListener('pointermove', this._onPointerMove);
     this.canvas.removeEventListener('pointerdown', this._onPointerDown);
+    this.firstPersonLook.detach();
     this.camera.cancelTween?.();
     this.camera.controls.enabled = true;
   }
