@@ -19,12 +19,12 @@ export default class PossessionManager {
     this.state = PossessionState.OBSERVER;
     this.savedObserverPosition = new THREE.Vector3();
     this.savedObserverTarget = new THREE.Vector3();
-    this.savedFov = this.camera.cameraInstance.fov;
 
     this.raycaster = new THREE.Raycaster();
     this.pointer = new THREE.Vector2();
 
     this.firstPersonLook = null;
+    this.disposed = false;
 
     this._onPointerMove = (e) => this.handlePointerMove(e);
     this._onPointerDown = (e) => this.handlePointerDown(e);
@@ -88,6 +88,7 @@ export default class PossessionManager {
       fov: 60,
       duration: 1.2,
       onComplete: () => {
+        if (this.disposed) return;
         // Task 5 will attach FirstPersonLook here
         // Task 6 will show exit banner here
         this.setState(PossessionState.POSSESSED);
@@ -97,6 +98,7 @@ export default class PossessionManager {
   }
 
   dispose() {
+    this.disposed = true;
     this.canvas.removeEventListener('pointermove', this._onPointerMove);
     this.canvas.removeEventListener('pointerdown', this._onPointerDown);
     this.camera.cancelTween?.();
