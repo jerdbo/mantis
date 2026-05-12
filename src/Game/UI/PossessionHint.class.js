@@ -17,7 +17,7 @@ export default class PossessionHint {
       letter-spacing: 0.5px;
     `;
     this.tooltip.textContent = '点击附身';
-    document.body.appendChild(this.tooltip);
+    this.appendToBody(this.tooltip);
 
     this.exitBanner = document.createElement('div');
     this.exitBanner.style.cssText = `
@@ -38,7 +38,17 @@ export default class PossessionHint {
     `;
     this.exitBanner.innerHTML =
       '按 <kbd style="background:rgba(255,255,255,0.18);padding:2px 6px;border-radius:4px;font-family:inherit;">ESC</kbd> 退出附身';
-    document.body.appendChild(this.exitBanner);
+    this.appendToBody(this.exitBanner);
+  }
+
+  appendToBody(element) {
+    if (document.body) {
+      document.body.appendChild(element);
+    } else {
+      document.addEventListener('DOMContentLoaded', () => {
+        document.body.appendChild(element);
+      });
+    }
   }
 
   showHoverTooltip(clientX, clientY) {
