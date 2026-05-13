@@ -26,6 +26,7 @@ export default class PossessionManager {
 
     this.firstPersonLook = new FirstPersonLook();
     this.disposed = false;
+    this.savedFov = this.camera.cameraInstance.fov;
 
     this._onPointerMove = (e) => this.handlePointerMove(e);
     this._onPointerDown = (e) => this.handlePointerDown(e);
