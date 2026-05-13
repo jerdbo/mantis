@@ -30,10 +30,12 @@ export default class PossessionManager {
     this._onPointerMove = (e) => this.handlePointerMove(e);
     this._onPointerDown = (e) => this.handlePointerDown(e);
     this._onKeyDown = (e) => this.handleKeyDown(e);
+    this._onVisibility = () => this.handleVisibility();
 
     this.canvas.addEventListener('pointermove', this._onPointerMove);
     this.canvas.addEventListener('pointerdown', this._onPointerDown);
     document.addEventListener('keydown', this._onKeyDown);
+    document.addEventListener('visibilitychange', this._onVisibility);
   }
 
   setState(s) {
@@ -105,6 +107,15 @@ export default class PossessionManager {
     this.endPossession();
   }
 
+  handleVisibility() {
+    if (this.state !== PossessionState.POSSESSED) return;
+    if (document.visibilityState === 'visible') {
+      this.firstPersonLook.resume();
+    } else {
+      this.firstPersonLook.pause();
+    }
+  }
+
   endPossession() {
     this.setState(PossessionState.TRANSITIONING_OUT);
     this.firstPersonLook.detach();
@@ -130,6 +141,7 @@ export default class PossessionManager {
     this.canvas.removeEventListener('pointermove', this._onPointerMove);
     this.canvas.removeEventListener('pointerdown', this._onPointerDown);
     document.removeEventListener('keydown', this._onKeyDown);
+    document.removeEventListener('visibilitychange', this._onVisibility);
     this.firstPersonLook.detach();
     this.camera.cancelTween?.();
     this.camera.controls.enabled = true;
