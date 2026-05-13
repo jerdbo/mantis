@@ -29,9 +29,11 @@ export default class PossessionManager {
 
     this._onPointerMove = (e) => this.handlePointerMove(e);
     this._onPointerDown = (e) => this.handlePointerDown(e);
+    this._onKeyDown = (e) => this.handleKeyDown(e);
 
     this.canvas.addEventListener('pointermove', this._onPointerMove);
     this.canvas.addEventListener('pointerdown', this._onPointerDown);
+    document.addEventListener('keydown', this._onKeyDown);
   }
 
   setState(s) {
@@ -92,6 +94,33 @@ export default class PossessionManager {
         if (this.disposed) return;
         this.setState(PossessionState.POSSESSED);
         this.firstPersonLook.attach(this.camera.cameraInstance);
+        this.hint.showExitBanner();
+      },
+    });
+  }
+
+  handleKeyDown(event) {
+    if (event.key !== 'Escape') return;
+    if (this.state !== PossessionState.POSSESSED) return;
+    this.endPossession();
+  }
+
+  endPossession() {
+    this.setState(PossessionState.TRANSITIONING_OUT);
+    this.firstPersonLook.detach();
+    this.hint.hideExitBanner();
+
+    this.camera.tweenTo({
+      position: this.savedObserverPosition,
+      lookAt: this.savedObserverTarget,
+      fov: this.savedFov,
+      duration: 0.8,
+      onComplete: () => {
+        if (this.disposed) return;
+        this.setState(PossessionState.OBSERVER);
+        this.camera.controls.target.copy(this.savedObserverTarget);
+        this.camera.controls.enabled = true;
+        this.camera.controls.update();
       },
     });
   }
@@ -100,6 +129,7 @@ export default class PossessionManager {
     this.disposed = true;
     this.canvas.removeEventListener('pointermove', this._onPointerMove);
     this.canvas.removeEventListener('pointerdown', this._onPointerDown);
+    document.removeEventListener('keydown', this._onKeyDown);
     this.firstPersonLook.detach();
     this.camera.cancelTween?.();
     this.camera.controls.enabled = true;
