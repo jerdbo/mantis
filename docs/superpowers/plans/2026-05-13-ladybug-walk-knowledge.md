@@ -936,8 +936,8 @@ export default class PossessionManager {
     this.canvas.removeEventListener('pointerdown', this._onPointerDown);
     document.removeEventListener('keydown', this._onKeyDown);
     document.removeEventListener('visibilitychange', this._onVisibility);
-    this.knowledgeSpotManager.off?.('enter', this._onSpotEnter);
-    this.infoCard.off?.('close', this._onCardClose);
+    this.knowledgeSpotManager.off('enter');
+    this.infoCard.off('close');
     this.firstPersonLook.detach();
     this.ladybugController.detach();
     this.camera.cancelTween?.();
@@ -948,7 +948,7 @@ export default class PossessionManager {
 
 Important notes:
 - `import insectsData from '../../../docs/insects.json'` works because Vite supports JSON imports natively. Path is relative from `src/Game/Possession/` to `docs/insects.json` (`../../..` = repo root, then `docs/insects.json`).
-- The `EventEmitter.off` method may or may not exist in `EventEmitter.class.js`. Use optional chaining (`?.`) to no-op if absent — manager being recreated is rare and the listener leak is bounded.
+- `EventEmitter.off(name)` removes ALL listeners for that event name (no callback arg supported by this codebase's EventEmitter). PossessionManager is the only listener so this is fine.
 - Camera follow happens in `update()` via `position.copy()` — only while WALKING. While READING_CARD, camera stays put.
 
 - [ ] **Step 3: Smoke check (will fail until Task 8 wires it up)**
