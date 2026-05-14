@@ -15,6 +15,9 @@ export default class Time extends EventEmitter {
     this.delta = 0;
     this.accumulator = 0;
 
+    this._onVisibility = () => this.handleVisibility();
+    document.addEventListener('visibilitychange', this._onVisibility);
+
     this.#rafId = window.requestAnimationFrame(() => {
       this.animate();
     });
@@ -38,10 +41,26 @@ export default class Time extends EventEmitter {
     });
   }
 
+  handleVisibility() {
+    if (document.visibilityState === 'visible') {
+      if (!this.#rafId) {
+        this.current = performance.now();
+        this.accumulator = 0;
+        this.#rafId = window.requestAnimationFrame(() => this.animate());
+      }
+    } else {
+      if (this.#rafId) {
+        window.cancelAnimationFrame(this.#rafId);
+        this.#rafId = null;
+      }
+    }
+  }
+
   dispose() {
     if (this.#rafId) {
       window.cancelAnimationFrame(this.#rafId);
       this.#rafId = null;
     }
+    document.removeEventListener('visibilitychange', this._onVisibility);
   }
 }
