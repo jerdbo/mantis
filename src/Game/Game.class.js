@@ -13,6 +13,8 @@ import MusicControlUI from './UI/MusicControlUI.class';
 import LightningButtonUI from './UI/LightningButtonUI.class';
 import PossessionManager from './Possession/PossessionManager.class';
 import PossessionHint from './UI/PossessionHint.class';
+import KnowledgeSpotManager from './World/Components/KnowledgeSpot/KnowledgeSpotManager.class';
+import InsectInfoCard from './UI/InsectInfoCard.class';
 import EnvironmentTimeManager from './World/Managers/EnvironmentManager/EnvironmentManager.class';
 import SeasonManager from './World/Managers/SeasonManager/SeasonManager.class';
 
@@ -68,9 +70,13 @@ export default class Game {
     this.lightningButtonUI = new LightningButtonUI(this.world.lightning);
 
     this.possessionHint = new PossessionHint();
+    this.knowledgeSpotManager = new KnowledgeSpotManager();
+    this.insectInfoCard = new InsectInfoCard();
     this.possessionManager = new PossessionManager(
       this.world.ladybug,
-      this.possessionHint
+      this.possessionHint,
+      this.knowledgeSpotManager,
+      this.insectInfoCard
     );
 
     if (this.withMusic) {
@@ -111,6 +117,11 @@ export default class Game {
   update() {
     this.camera.update();
     this.world.update(this.time.delta, this.time.elapsedTime);
+    this.knowledgeSpotManager.update(this.time.elapsedTime);
+    if (this.possessionManager.state === 'possessed') {
+      this.knowledgeSpotManager.checkProximity(this.world.ladybug.group.position);
+    }
+    this.possessionManager.update(this.time.delta);
     this.renderer.update();
 
     if (this.ambientSoundManager) {
@@ -358,6 +369,12 @@ export default class Game {
     }
     if (this.possessionHint) {
       this.possessionHint.dispose();
+    }
+    if (this.insectInfoCard) {
+      this.insectInfoCard.dispose();
+    }
+    if (this.knowledgeSpotManager) {
+      this.knowledgeSpotManager.dispose();
     }
 
     this.scene.traverse((child) => {
