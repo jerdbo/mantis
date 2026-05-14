@@ -35,7 +35,7 @@ export default class Renderer {
     const defaults = {
       antialias: false,
       shadowMapType: 'PCFShadowMap',
-      pixelRatioCap: 2,
+      pixelRatioCap: 1.5,
     };
 
     try {
@@ -57,12 +57,12 @@ export default class Renderer {
         low: {
           antialias: false,
           shadowMapType: 'BasicShadowMap',
-          pixelRatioCap: 2,
+          pixelRatioCap: 1.5,
         },
         medium: {
           antialias: false,
           shadowMapType: 'PCFShadowMap',
-          pixelRatioCap: 2,
+          pixelRatioCap: 1.5,
         },
         high: {
           antialias: true,
