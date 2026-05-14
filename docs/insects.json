@@ -64,6 +64,19 @@
       "wingspan": "约2-3厘米",
       "lifespan": "成虫期数月到一年",
       "funFact": "炮击步甲腹部有两个腺体分别存储过氧化氢和对苯二酚，混合后产生剧烈放热反应，喷出时伴有轻微爆炸声，可连续喷射20余次。"
+    },
+    {
+      "id": "ladybug",
+      "name": "瓢虫",
+      "nameScientific": "Coccinellidae",
+      "category": "甲虫",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Coccinella_magnifica01.jpg/440px-Coccinella_magnifica01.jpg",
+      "description": "鞘翅目瓢虫科昆虫，全球约 6000 种。多数种类是益虫，捕食蚜虫和介壳虫。",
+      "habitat": "全球温带至热带，草地、森林、农田",
+      "diet": "肉食性，主食蚜虫；少数植食或菌食",
+      "wingspan": "0.8—1 厘米",
+      "lifespan": "成虫期 1-2 年",
+      "funFact": "瓢虫鲜艳的颜色是警戒色，遇到威胁时会从腿关节渗出黄色苦味液体，让捕食者放弃。"
     }
   ],
   "categories": [
@@ -75,7 +88,7 @@
     {
       "id": "beetle",
       "name": "甲虫",
-      "count": 3
+      "count": 4
     },
     {
       "id": "mantis",
