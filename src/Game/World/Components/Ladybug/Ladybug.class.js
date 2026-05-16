@@ -7,7 +7,7 @@ export default class Ladybug {
     this.scene = this.game.scene;
 
     this.diameter = 0.4;
-    this.position = new THREE.Vector3(-7.0, 0.2, 1.5);
+    this.position = new THREE.Vector3(-7.0, 0.6, 1.5);
     this.forward = new THREE.Vector3(0, 0, 1);
 
     this.group = new THREE.Group();
