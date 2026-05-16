@@ -15,6 +15,7 @@ import PossessionManager from './Possession/PossessionManager.class';
 import PossessionHint from './UI/PossessionHint.class';
 import KnowledgeSpotManager from './World/Components/KnowledgeSpot/KnowledgeSpotManager.class';
 import InsectInfoCard from './UI/InsectInfoCard.class';
+import ProgressHUD from './UI/ProgressHUD.class';
 import EnvironmentTimeManager from './World/Managers/EnvironmentManager/EnvironmentManager.class';
 import SeasonManager from './World/Managers/SeasonManager/SeasonManager.class';
 
@@ -72,6 +73,7 @@ export default class Game {
     this.possessionHint = new PossessionHint();
     this.knowledgeSpotManager = new KnowledgeSpotManager();
     this.insectInfoCard = new InsectInfoCard();
+    this.progressHUD = new ProgressHUD(() => this.knowledgeSpotManager.getSpotIds());
     this.possessionManager = new PossessionManager(
       this.world.ladybug,
       this.possessionHint,
@@ -375,6 +377,9 @@ export default class Game {
     }
     if (this.insectInfoCard) {
       this.insectInfoCard.dispose();
+    }
+    if (this.progressHUD) {
+      this.progressHUD.dispose();
     }
     if (this.knowledgeSpotManager) {
       this.knowledgeSpotManager.dispose();
