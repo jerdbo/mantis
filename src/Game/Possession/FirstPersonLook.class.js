@@ -75,11 +75,24 @@ export default class FirstPersonLook {
 
   pause() {
     document.removeEventListener('mousemove', this._onMouseMove);
+    if (this.locked) {
+      try {
+        document.exitPointerLock();
+      } catch (e) {
+        // ignore
+      }
+    }
   }
 
   resume() {
-    if (this.attached) {
-      document.addEventListener('mousemove', this._onMouseMove);
+    if (!this.attached) return;
+    document.addEventListener('mousemove', this._onMouseMove);
+    if (this.usePointerLock && !this.locked) {
+      try {
+        document.body.requestPointerLock();
+      } catch (e) {
+        // ignore
+      }
     }
   }
 }
