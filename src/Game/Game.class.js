@@ -115,10 +115,13 @@ export default class Game {
   }
 
   update() {
-    this.camera.update();
+    const possessed = this.possessionManager.state === 'possessed';
+    if (!possessed) {
+      this.camera.update();
+    }
     this.world.update(this.time.delta, this.time.elapsedTime);
     this.knowledgeSpotManager.update(this.time.elapsedTime);
-    if (this.possessionManager.state === 'possessed') {
+    if (possessed) {
       this.knowledgeSpotManager.checkProximity(this.world.ladybug.group.position);
     }
     this.possessionManager.update(this.time.delta);
