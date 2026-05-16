@@ -34,7 +34,7 @@ export default class KnowledgeSpotManager extends EventEmitter {
 
       if (!spot.inside && distSq < enterRadiusSq) {
         spot.inside = true;
-        this.trigger('enter', [spot]);
+        this.trigger('enter', spot);
       } else if (spot.inside && distSq > exitRadiusSq) {
         spot.inside = false;
       }

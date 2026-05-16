@@ -54,9 +54,18 @@ export default class LadybugController {
 
   handleKey(event, down) {
     if (!this.attached) return;
-    const k = event.key.toLowerCase();
-    if (k === 'w' || k === 'a' || k === 's' || k === 'd') {
-      this.keys[k] = down;
+    const k = event.key;
+    const lk = k.toLowerCase();
+    let mapped = null;
+    if (lk === 'w' || lk === 'a' || lk === 's' || lk === 'd') {
+      mapped = lk;
+    } else if (k === 'ArrowUp') mapped = 'w';
+    else if (k === 'ArrowDown') mapped = 's';
+    else if (k === 'ArrowLeft') mapped = 'a';
+    else if (k === 'ArrowRight') mapped = 'd';
+    if (mapped) {
+      this.keys[mapped] = down;
+      event.preventDefault();
     }
   }
 
