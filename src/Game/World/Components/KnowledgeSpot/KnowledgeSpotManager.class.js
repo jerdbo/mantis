@@ -11,6 +11,8 @@ const SPOT_DEFS = [
   { position: new THREE.Vector3(3, 0, -3), color: 0x00d4aa, insectId: 'jewel-beetle' },
   { position: new THREE.Vector3(-3, 0, -7), color: 0xff85b8, insectId: 'orchid-mantis' },
   { position: new THREE.Vector3(2.5, 0, -7.5), color: 0xffc857, insectId: 'forest-camp' },
+  { position: new THREE.Vector3(-10, 0, -1.5), color: 0xd4a574, insectId: 'wooden-cottage' },
+  { position: new THREE.Vector3(8, 0, 4.5), color: 0x8fb8d4, insectId: 'stone-hut' },
 ];
 
 export default class KnowledgeSpotManager extends EventEmitter {
