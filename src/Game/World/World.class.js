@@ -19,6 +19,7 @@ import Lightning from './Systems/Lightning.class';
 import Fog from './Components/Fog/Fog.class';
 import Ladybug from './Components/Ladybug/Ladybug.class';
 import House from './Components/House/House.class';
+import Interior from './Components/Interior/Interior.class';
 import * as THREE from 'three';
 
 export default class World {
@@ -84,6 +85,31 @@ export default class World {
       roofHeight: 0.75,
     });
 
+    this.woodenInterior = new Interior({
+      id: 'wooden-cottage',
+      position: new THREE.Vector3(50, 0, 0),
+      wallColor: 0xa68762,
+      floorColor: 0x6f5538,
+      lightColor: 0xffcc88,
+      lightIntensity: 1.8,
+      propType: 'shelf',
+    });
+
+    this.stoneInterior = new Interior({
+      id: 'stone-hut',
+      position: new THREE.Vector3(50, 0, 20),
+      wallColor: 0x6b6b6b,
+      floorColor: 0x4a4a4a,
+      lightColor: 0xa8b8c0,
+      lightIntensity: 0.9,
+      propType: 'barrel',
+    });
+
+    this.interiorsById = {
+      'wooden-cottage': this.woodenInterior,
+      'stone-hut': this.stoneInterior,
+    };
+
     if (this.debugGUI) {
       this.setupDebugUI();
     }
@@ -131,6 +157,8 @@ export default class World {
     this.ladybug.dispose();
     this.woodenCottage.dispose();
     this.stoneHut.dispose();
+    this.woodenInterior.dispose();
+    this.stoneInterior.dispose();
     this.lightning.dispose();
     this.particleSystem.dispose();
   }
