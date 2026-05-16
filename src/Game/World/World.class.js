@@ -18,6 +18,8 @@ import { ParticleSystem } from './Systems/ParticleSystem.class';
 import Lightning from './Systems/Lightning.class';
 import Fog from './Components/Fog/Fog.class';
 import Ladybug from './Components/Ladybug/Ladybug.class';
+import House from './Components/House/House.class';
+import * as THREE from 'three';
 
 export default class World {
   constructor() {
@@ -59,6 +61,28 @@ export default class World {
     this.fog = new Fog(worldSize);
 
     this.ladybug = new Ladybug();
+
+    this.woodenCottage = new House({
+      position: new THREE.Vector3(-10, 0, -3),
+      rotation: Math.PI / 6,
+      bodyColor: 0x8b6f47,
+      roofColor: 0x5c3e2a,
+      doorColor: 0x3d2817,
+      windowColor: 0xffd966,
+      bodySize: { w: 1.6, h: 1.3, d: 1.4 },
+      roofHeight: 0.9,
+    });
+
+    this.stoneHut = new House({
+      position: new THREE.Vector3(8, 0, 3),
+      rotation: -Math.PI / 4,
+      bodyColor: 0x9a9a9a,
+      roofColor: 0x4a4a4a,
+      doorColor: 0x2c2c2c,
+      windowColor: 0xa8d8ea,
+      bodySize: { w: 1.5, h: 1.1, d: 1.5 },
+      roofHeight: 0.75,
+    });
 
     if (this.debugGUI) {
       this.setupDebugUI();
@@ -105,6 +129,8 @@ export default class World {
     this.snowFall.dispose();
     this.fog.dispose();
     this.ladybug.dispose();
+    this.woodenCottage.dispose();
+    this.stoneHut.dispose();
     this.lightning.dispose();
     this.particleSystem.dispose();
   }
