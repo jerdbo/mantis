@@ -1,4 +1,5 @@
 import EventEmitter from '../Utils/EventEmitter.class.js';
+import ProgressTracker from '../Utils/ProgressTracker.class.js';
 
 const STATE = {
   ASKING: 'asking',
@@ -8,6 +9,7 @@ const STATE = {
 export default class InsectInfoCard extends EventEmitter {
   constructor() {
     super();
+    this.progressTracker = ProgressTracker.getInstance();
     this.visible = false;
     this.state = STATE.ASKING;
     this.currentData = null;
@@ -201,13 +203,14 @@ export default class InsectInfoCard extends EventEmitter {
     this.name.textContent = insectData.name || '';
     this.sciName.textContent = insectData.nameScientific || '';
 
+    const alreadyUnlocked = this.progressTracker.isUnlocked(insectData.id);
     const q = insectData.question;
     const validQuestion =
       q && Array.isArray(q.options) && q.options.length === 4 &&
       Number.isInteger(q.correctIndex);
 
-    if (!validQuestion) {
-      if (q) console.warn('[InsectInfoCard] invalid question schema, falling back to reveal', insectData.id);
+    if (alreadyUnlocked || !validQuestion) {
+      if (q && !validQuestion) console.warn('[InsectInfoCard] invalid question schema, falling back to reveal', insectData.id);
       this.enterRevealed();
     } else {
       this.enterAsking(q);
@@ -261,6 +264,7 @@ export default class InsectInfoCard extends EventEmitter {
 
     if (idx === q.correctIndex) {
       btn.classList.add('insect-card-correct', 'answered');
+      this.progressTracker.markUnlocked(this.currentData.id);
       this.enterRevealed();
     } else {
       btn.classList.add('insect-card-wrong', 'answered');
