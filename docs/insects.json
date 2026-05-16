@@ -122,6 +122,36 @@
         "options": ["10 米以内", "30-50 米", "100 米以上", "无所谓"],
         "correctIndex": 1
       }
+    },
+    {
+      "id": "wooden-cottage",
+      "name": "木屋",
+      "nameScientific": "Wooden Cottage",
+      "category": "建筑",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Wooden_cabin_in_winter_forest.jpg/440px-Wooden_cabin_in_winter_forest.jpg",
+      "description": "森林研究员的居所，屋内挂满了昆虫标本和图鉴。木材选用经过防潮处理的松木，墙缝填以苔藓帮助保温。",
+      "habitat": "温带森林，靠近水源",
+      "funFact": "传统木屋的窗户朝东是为了清晨第一缕阳光叫醒研究员——也方便观察被夜间灯光吸引留下的飞蛾。",
+      "question": {
+        "stem": "森林木屋墙缝里常填什么作为保温材料？",
+        "options": ["稻草", "苔藓", "棉花", "羊毛"],
+        "correctIndex": 1
+      }
+    },
+    {
+      "id": "stone-hut",
+      "name": "石屋",
+      "nameScientific": "Stone Hut",
+      "category": "建筑",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Stone_hut_in_the_woods.jpg/440px-Stone_hut_in_the_woods.jpg",
+      "description": "废弃多年的石砌小屋，外墙长满苔藓和地衣，成为蝙蝠、飞蛾、蜘蛛的栖息地。屋顶的瓦片缝隙是蝙蝠日间躲藏的理想空间。",
+      "habitat": "温带林缘，背阴处",
+      "funFact": "废弃石屋的生态价值往往高于新建建筑——单栋废弃石屋可承载 50+ 种无脊椎动物。",
+      "question": {
+        "stem": "废弃石屋外墙最常见的两种共生体是？",
+        "options": ["地衣和苔藓", "蘑菇和蕨类", "藤蔓和野草", "霉菌和水藻"],
+        "correctIndex": 0
+      }
     }
   ],
   "categories": [
@@ -143,7 +173,7 @@
     {
       "id": "building",
       "name": "建筑",
-      "count": 1
+      "count": 3
     }
   ]
 }
