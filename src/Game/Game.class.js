@@ -16,6 +16,8 @@ import PossessionHint from './UI/PossessionHint.class';
 import KnowledgeSpotManager from './World/Components/KnowledgeSpot/KnowledgeSpotManager.class';
 import InsectInfoCard from './UI/InsectInfoCard.class';
 import ProgressHUD from './UI/ProgressHUD.class';
+import EntryHint from './UI/EntryHint.class';
+import FadeOverlay from './UI/FadeOverlay.class';
 import EnvironmentTimeManager from './World/Managers/EnvironmentManager/EnvironmentManager.class';
 import SeasonManager from './World/Managers/SeasonManager/SeasonManager.class';
 
@@ -74,11 +76,20 @@ export default class Game {
     this.knowledgeSpotManager = new KnowledgeSpotManager();
     this.insectInfoCard = new InsectInfoCard();
     this.progressHUD = new ProgressHUD(() => this.knowledgeSpotManager.getSpotIds());
+    this.entryHint = new EntryHint();
+    this.fadeOverlay = new FadeOverlay();
     this.possessionManager = new PossessionManager(
       this.world.ladybug,
       this.possessionHint,
       this.knowledgeSpotManager,
-      this.insectInfoCard
+      this.insectInfoCard,
+      {
+        'wooden-cottage': this.world.woodenCottage,
+        'stone-hut': this.world.stoneHut,
+      },
+      this.world.interiorsById,
+      this.entryHint,
+      this.fadeOverlay
     );
 
     if (this.withMusic) {
@@ -383,6 +394,12 @@ export default class Game {
     }
     if (this.knowledgeSpotManager) {
       this.knowledgeSpotManager.dispose();
+    }
+    if (this.entryHint) {
+      this.entryHint.dispose();
+    }
+    if (this.fadeOverlay) {
+      this.fadeOverlay.dispose();
     }
 
     this.scene.traverse((child) => {
