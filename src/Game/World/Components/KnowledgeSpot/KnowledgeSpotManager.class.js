@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import EventEmitter from '../../../Utils/EventEmitter.class.js';
 import KnowledgeSpot from './KnowledgeSpot.class.js';
+import ProgressTracker from '../../../Utils/ProgressTracker.class.js';
 
 const TRIGGER_RADIUS = 1.5;
 const HYSTERESIS = 0.3;
@@ -20,6 +21,12 @@ export default class KnowledgeSpotManager extends EventEmitter {
       spot.inside = false;
       return spot;
     });
+
+    this.progressTracker = ProgressTracker.getInstance();
+    this.syncUnlockedStates();
+
+    this._onProgressChanged = () => this.syncUnlockedStates();
+    this.progressTracker.on('changed', this._onProgressChanged);
   }
 
   checkProximity(ladybugPos) {
@@ -41,6 +48,16 @@ export default class KnowledgeSpotManager extends EventEmitter {
     }
   }
 
+  syncUnlockedStates() {
+    for (const spot of this.spots) {
+      spot.setUnlocked(this.progressTracker.isUnlocked(spot.insectId));
+    }
+  }
+
+  getSpotIds() {
+    return this.spots.map((s) => s.insectId);
+  }
+
   update(elapsedTime) {
     for (const spot of this.spots) {
       spot.update(elapsedTime);
@@ -48,6 +65,7 @@ export default class KnowledgeSpotManager extends EventEmitter {
   }
 
   dispose() {
+    this.progressTracker.off('changed');
     for (const spot of this.spots) {
       spot.dispose();
     }
