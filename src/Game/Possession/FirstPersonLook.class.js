@@ -73,6 +73,20 @@ export default class FirstPersonLook {
     this.camera.quaternion.setFromEuler(this.euler);
   }
 
+  setYaw(value) {
+    this.euler.y = value;
+    this.euler.x = 0;
+    if (this.camera) {
+      this.camera.quaternion.setFromEuler(this.euler);
+    }
+  }
+
+  syncFromCamera() {
+    if (this.camera) {
+      this.euler.setFromQuaternion(this.camera.quaternion);
+    }
+  }
+
   pause() {
     document.removeEventListener('mousemove', this._onMouseMove);
     if (this.locked) {
