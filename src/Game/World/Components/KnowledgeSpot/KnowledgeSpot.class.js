@@ -43,6 +43,11 @@ export default class KnowledgeSpot {
     this.light.position.y = 0.5;
     this.group.add(this.light);
 
+    this.baselineRingOpacity = 0.55;
+    this.baselineInnerOpacity = 0.18;
+    this.baselineLightIntensity = 1.5;
+    this.unlocked = false;
+
     this.scene.add(this.group);
 
     this.phase = Math.random() * Math.PI * 2;
@@ -50,6 +55,20 @@ export default class KnowledgeSpot {
 
   getPosition() {
     return this.position;
+  }
+
+  setUnlocked(value) {
+    if (this.unlocked === value) return;
+    this.unlocked = value;
+    if (value) {
+      this.ringMat.opacity = 0.22;
+      this.innerMat.opacity = 0.08;
+      this.light.intensity = 0.7;
+    } else {
+      this.ringMat.opacity = this.baselineRingOpacity;
+      this.innerMat.opacity = this.baselineInnerOpacity;
+      this.light.intensity = this.baselineLightIntensity;
+    }
   }
 
   update(elapsedTime) {
